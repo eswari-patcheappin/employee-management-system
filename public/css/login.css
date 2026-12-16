@@ -1,0 +1,602 @@
+/* Global Styles */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #101828;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Split Screen Layout */
+
+.login-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* Branding Panel */
+
+.branding-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 45px 65px;
+    background: linear-gradient(
+        145deg,
+        #0f172a 0%,
+        #1e1b4b 55%,
+        #3730a3 100%
+    );
+    color: white;
+}
+
+.brand-decoration {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 550px;
+    height: 550px;
+    right: -280px;
+    top: -220px;
+}
+
+.circle-two {
+    width: 650px;
+    height: 650px;
+    left: -400px;
+    bottom: -380px;
+}
+
+/* Brand Logo */
+
+.brand-logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #6366f1;
+    color: white;
+    box-shadow: 0 5px 20px rgba(99, 102, 241, 0.25);
+}
+
+.logo-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.brand-logo h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin-bottom: 5px;
+}
+
+.brand-logo span {
+    color: #a5b4cf;
+    font-size: 11px;
+}
+
+/* Branding Content */
+
+.branding-content {
+    position: relative;
+    max-width: 550px;
+    padding: 60px 0;
+    z-index: 1;
+}
+
+.branding-label {
+    display: inline-block;
+    color: #a5b4fc;
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(165, 180, 252, 0.15);
+    border-radius: 30px;
+    padding: 9px 15px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    margin-bottom: 25px;
+}
+
+.branding-content h1 {
+    font-size: clamp(32px, 3.5vw, 54px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+    margin-bottom: 25px;
+}
+
+.branding-content h1 span {
+    color: #a5b4fc;
+}
+
+.branding-description {
+    color: #c0c9df;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 35px;
+}
+
+/* Feature List */
+
+.feature-list {
+    max-width: 460px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 10px 22px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.feature-item:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.feature-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(129, 140, 248, 0.15);
+    color: #c7d2fe;
+}
+
+.feature-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature-item h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.feature-item p {
+    color: #aebbd4;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.branding-footer {
+    position: relative;
+    color: #a5b4cf;
+    font-size: 12px;
+    z-index: 1;
+}
+
+/* Login Panel */
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    background: #ffffff;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+/* Login Heading */
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #eef2ff;
+    color: #4f46e5;
+    margin-bottom: 24px;
+}
+
+.login-heading-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portal-label {
+    display: block;
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
+}
+
+.login-heading h1 {
+    color: #101828;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.3px;
+    margin-bottom: 12px;
+}
+
+.login-heading p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Login Form */
+
+.login-field {
+    margin-bottom: 25px;
+}
+
+.login-field label {
+    display: block;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.login-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    color: #98a2b3;
+    pointer-events: none;
+}
+
+.login-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 14px 16px 14px 47px;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    background: white;
+    color: #344054;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input-wrapper input::placeholder {
+    color: #98a2b3;
+}
+
+.login-input-wrapper input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.login-input-wrapper input.invalid {
+    border-color: #ef4444;
+    background: #fffafa;
+}
+
+.login-input-wrapper input.password-input {
+    padding-right: 52px;
+}
+
+/* Password Toggle */
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #98a2b3;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #4f46e5;
+    background: #eef2ff;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Sign In Button */
+
+.login-button {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #4f46e5;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-button:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+button:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* Validation Messages */
+
+.login-alert {
+    padding: 14px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.login-alert.success {
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+.login-alert.error {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+}
+
+.field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* Security Note */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e8ecf2;
+    color: #667085;
+    font-size: 12px;
+}
+
+.security-note svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #059669;
+}
+
+.login-footer {
+    margin-top: 35px;
+    color: #98a2b3;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1200px) {
+
+    .branding-panel {
+        padding: 40px;
+    }
+
+    .login-panel {
+        padding: 40px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .branding-panel {
+        display: none;
+    }
+
+    .login-panel {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 40px 25px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 40px;
+        font-size: 23px;
+        letter-spacing: -0.6px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .login-panel {
+        padding: 30px 22px;
+    }
+
+    .login-heading h1 {
+        font-size: 30px;
+    }
+
+    .login-heading {
+        margin-bottom: 28px;
+    }
+
+    .login-heading-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .login-input-wrapper input {
+        font-size: 16px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 30px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+    .login-button:hover {
+        transform: none;
+    }
+
+}
+
+/* Final Password Toggle Styles */
+
+.login-input-wrapper {
+    position: relative;
+}
+
+.login-input-wrapper input.password-input {
+    padding-right: 55px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #667085;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.password-toggle svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+.password-toggle .eye-off-icon {
+    display: none;
+}
+
+.password-toggle.show-password .eye-icon {
+    display: none;
+}
+
+.password-toggle.show-password .eye-off-icon {
+    display: block;
+}
+
+.password-toggle:hover {
+    color: #4f46e5;
+    background: #eef2ff;
+}
