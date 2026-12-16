@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\CompanyHoliday;
+use App\Models\Department;
 use App\Models\Employee;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -107,6 +109,8 @@ class AttendanceController extends Controller
     {
         $validated = $request->validate([
             'month' => ['nullable', 'date_format:Y-m'],
+            'department_id' => ['nullable', 'integer', 'exists:departments,id'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:500'],
         ]);
 
         $month = CarbonImmutable::createFromFormat(
@@ -202,14 +206,41 @@ class AttendanceController extends Controller
             ];
         });
 
+        $rows = $rows->when(
+            $validated['department_id'] ?? null,
+            fn ($filteredRows, $departmentId) => $filteredRows
+                ->filter(fn (array $row) => $row['employee']->department_id === (int) $departmentId)
+                ->values()
+        );
+
+        $totalPresentDays = $rows->sum('present_days');
+        $totalLateDays = $rows->sum('late_days');
+        $totalAbsentDays = $rows->sum('absent_days');
+        $totalWorkedHours = round($rows->sum('worked_hours'), 1);
+        $perPage = min((int) ($validated['per_page'] ?? 10), max($rows->count(), 1));
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $paginatedRows = new LengthAwarePaginator(
+            $rows->forPage($currentPage, $perPage)->values(),
+            $rows->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
+
         return view('attendance.index', [
-            'rows' => $rows,
+            'rows' => $paginatedRows,
+            'departments' => Department::query()->orderBy('name')->get(),
             'month' => $month,
             'reportEnd' => $reportEnd,
-            'totalPresentDays' => $rows->sum('present_days'),
-            'totalLateDays' => $rows->sum('late_days'),
-            'totalAbsentDays' => $rows->sum('absent_days'),
-            'totalWorkedHours' => round($rows->sum('worked_hours'), 1),
+            'totalPresentDays' => $totalPresentDays,
+            'totalLateDays' => $totalLateDays,
+            'totalAbsentDays' => $totalAbsentDays,
+            'totalWorkedHours' => $totalWorkedHours,
+            'totalEmployees' => $rows->count(),
+            'perPage' => $perPage,
         ]);
     }
 

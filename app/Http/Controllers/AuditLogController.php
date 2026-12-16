@@ -15,6 +15,7 @@ class AuditLogController extends Controller
             'category' => ['nullable', Rule::in(['employees', 'access', 'leave', 'accounts'])],
             'from' => ['nullable', 'date'],
             'to' => ['nullable', 'date', 'after_or_equal:from'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:500'],
         ]);
 
         $query = AuditLog::query()
@@ -40,8 +41,12 @@ class AuditLogController extends Controller
             $query->whereDate('created_at', '<=', $filters['to']);
         }
 
+        $totalAuditLogs = $query->count();
+        $perPage = min((int) ($filters['per_page'] ?? 10), max($totalAuditLogs, 1));
+
         return view('audit-logs.index', [
-            'auditLogs' => $query->paginate(30)->withQueryString(),
+            'auditLogs' => $query->paginate($perPage)->withQueryString(),
+            'perPage' => $perPage,
             'filters' => $filters,
             'categories' => [
                 'employees' => 'Employee records',

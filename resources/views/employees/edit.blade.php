@@ -115,7 +115,7 @@
                 @method('PATCH')
 
                 <label for="role">Access role</label>
-                <select id="role" name="role" class="management-input">
+                <select id="role" name="role" class="management-input" style="max-width: 320px;">
                     <option value="employee" @selected($employee->user->role === 'employee')>
                         Employee
                     </option>
@@ -128,7 +128,7 @@
                     <p class="management-field-error">{{ $message }}</p>
                 @enderror
 
-                <button type="submit" class="management-submit">
+                <button type="submit" class="management-submit" style="margin-top: 12px;">
                     Update Access
                 </button>
             </form>

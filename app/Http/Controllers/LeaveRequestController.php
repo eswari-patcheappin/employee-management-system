@@ -23,6 +23,10 @@ class LeaveRequestController extends Controller
 
     public function index(Request $request): View
     {
+        $validated = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:500'],
+        ]);
+
         $query = LeaveRequest::query()
             ->with(['employee.department', 'reviewer'])
             ->latest();
@@ -35,9 +39,12 @@ class LeaveRequestController extends Controller
         $employee = $request->user()->employee;
         $canRequest = in_array($request->user()->role, ['employee', 'hr'], true)
             && $employee !== null;
+        $totalLeaveRequests = $query->count();
+        $perPage = min((int) ($validated['per_page'] ?? 10), max($totalLeaveRequests, 1));
 
         return view('leave-requests.index', [
-            'leaveRequests' => $query->paginate(15),
+            'leaveRequests' => $query->paginate($perPage)->withQueryString(),
+            'perPage' => $perPage,
             'canReview' => in_array($request->user()->role, ['admin', 'hr'], true),
             'canRequest' => $canRequest,
             'balances' => $canRequest

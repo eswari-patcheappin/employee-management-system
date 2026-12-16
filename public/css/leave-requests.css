@@ -1,7 +1,7 @@
 .leave-page {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 }
 
 .leave-balance-section,
@@ -11,7 +11,9 @@
     gap: 14px;
     padding: 18px;
     border: 1px solid #dfe8e4;
+    border-radius: 12px;
     background: #f7fbf9;
+    box-shadow: 0 3px 12px rgb(16 24 40 / 4%);
 }
 
 .leave-balance-heading h2,
@@ -65,7 +67,7 @@
 
 .leave-balance-item > strong {
     flex-shrink: 0;
-    color: #147d64;
+    color: #4f46e5;
     font-size: 19px;
     text-align: right;
 }
@@ -98,21 +100,50 @@
 
 .leave-heading {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
+    padding: 4px 0 18px;
+    border-bottom: 1px solid #e8ecf2;
+}
+
+.leave-eyebrow {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #4f46e5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 .leave-heading h1 {
-    margin: 0 0 7px;
-    font-size: 25px;
+    margin: 0 0 6px;
+    font-size: 28px;
     color: #182230;
+    letter-spacing: -0.5px;
 }
 
 .leave-heading p,
 .leave-form-page > p {
     margin: 0;
     color: #667085;
+}
+
+.leave-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.leave-request-count {
+    padding: 6px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #fff;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .leave-primary-button,
@@ -132,12 +163,14 @@
 }
 
 .leave-primary-button {
-    background: #147d64;
+    background: #4f46e5;
     color: #fff;
+    box-shadow: 0 2px 5px rgb(99 102 241 / 18%);
 }
 
 .leave-primary-button:hover {
-    background: #0e6652;
+    background: #4338ca;
+    box-shadow: 0 5px 12px rgb(99 102 241 / 22%);
 }
 
 .leave-secondary-button {
@@ -149,7 +182,9 @@
 .leave-table-wrap {
     overflow-x: auto;
     border: 1px solid #e8ecf2;
+    border-radius: 12px;
     background: #fff;
+    box-shadow: 0 3px 12px rgb(16 24 40 / 4%);
 }
 
 .leave-table {
@@ -167,10 +202,13 @@
 }
 
 .leave-table th {
-    background: #f7f9fb;
+    background: #f8fafc;
     color: #475467;
     font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .leave-table td {
@@ -180,7 +218,21 @@
 
 .leave-table td small {
     display: block;
+    margin-top: 3px;
     color: #667085;
+    font-size: 11px;
+}
+
+.leave-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.leave-table tbody tr:hover {
+    background: #fbfcfd;
+}
+
+.leave-table tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 .leave-reason {
@@ -192,10 +244,12 @@
 
 .leave-status {
     display: inline-flex;
+    align-items: center;
     padding: 4px 9px;
-    border-radius: 4px;
-    font-size: 12px;
+    border-radius: 999px;
+    font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .leave-status-pending {
@@ -219,7 +273,13 @@
 }
 
 .leave-review-form {
-    min-width: 185px;
+    min-width: 205px;
+}
+
+.leave-review-details {
+    min-width: 145px;
+    max-width: 220px;
+    overflow-wrap: anywhere;
 }
 
 .leave-review-form textarea,
@@ -243,7 +303,168 @@
 
 .leave-review-form > div {
     display: flex;
+    align-items: center;
     gap: 6px;
+}
+
+.leave-note-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    line-height: 1;
+    border: 1px solid #d0d5dd;
+    border-radius: 5px;
+    background: #fff;
+    color: #475467;
+    cursor: pointer;
+}
+
+.leave-note-button:hover {
+    border-color: #4f46e5;
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.leave-note-button:focus-visible,
+.leave-note-dialog button:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.leave-note-button span {
+    display: block;
+    color: currentColor;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.leave-note-dialog {
+    width: min(460px, calc(100% - 32px));
+    padding: 22px;
+    border: 1px solid #e8ecf2;
+    border-radius: 12px;
+    background: #fff;
+    color: #344054;
+    box-shadow: 0 24px 64px rgb(16 24 40 / 24%);
+}
+
+.leave-note-dialog::backdrop {
+    background: rgb(16 24 40 / 48%);
+}
+
+.leave-note-dialog-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.leave-note-dialog-heading h2 {
+    margin: 0;
+    color: #182230;
+    font-size: 18px;
+    letter-spacing: -0.2px;
+}
+
+.leave-note-dialog-heading p {
+    margin: 5px 0 0;
+    color: #667085;
+    font-size: 12px;
+}
+
+.leave-note-dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #667085;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.leave-note-dialog-close:hover {
+    background: #f2f4f7;
+    color: #344054;
+}
+
+.leave-note-field {
+    display: grid;
+    gap: 7px;
+}
+
+.leave-note-field label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.leave-note-field textarea {
+    width: 100%;
+    min-height: 140px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    padding: 11px 12px;
+    color: #182230;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.leave-note-field textarea::placeholder {
+    color: #98a2b3;
+}
+
+.leave-note-field textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
+}
+
+.leave-note-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+}
+
+.leave-note-dialog-actions button {
+    min-height: 38px;
+    border: 1px solid #d0d5dd;
+    border-radius: 5px;
+    padding: 8px 13px;
+    background: #fff;
+    color: #344054;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.leave-note-dialog-actions .leave-note-save {
+    border-color: #4f46e5;
+    background: #4f46e5;
+    color: #fff;
+}
+
+.leave-note-dialog-actions .leave-note-save:hover {
+    border-color: #4338ca;
+    background: #4338ca;
 }
 
 .leave-approve-button,
@@ -254,14 +475,23 @@
 }
 
 .leave-approve-button {
-    background: #147d64;
+    background: #4f46e5;
     color: #fff;
+}
+
+.leave-approve-button:hover {
+    background: #4338ca;
 }
 
 .leave-reject-button {
     background: #fff;
     border-color: #edc3c0;
     color: #a12b26;
+}
+
+.leave-reject-button:hover {
+    background: #fff3f2;
+    border-color: #e6aaa5;
 }
 
 .leave-empty {
@@ -272,7 +502,92 @@
 
 .leave-pagination {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 13px 16px;
+    border: 1px solid #e8ecf2;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(16 24 40 / 3%);
+}
+
+.leave-page-size-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.leave-page-size-form span strong {
+    color: #344054;
+    font-weight: 700;
+}
+
+.leave-page-size-form input {
+    width: 68px;
+    height: 32px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    padding: 4px 8px;
+    background: #fff;
+    color: #344054;
+    font: inherit;
+}
+
+.leave-page-size-form input:focus-visible {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 13%);
+}
+
+.leave-page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.leave-page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    border: 1px solid #e3e8ef;
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+a.leave-page-button:hover {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+a.leave-page-button:focus-visible {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 13%);
+}
+
+.leave-page-button.is-current {
+    border-color: #4f46e5;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgb(99 102 241 / 18%);
+}
+
+.leave-page-button.is-disabled {
+    background: #f8fafc;
+    color: #b8c0cc;
+    cursor: not-allowed;
 }
 
 .leave-alert {
@@ -296,7 +611,7 @@
 }
 
 .leave-back-link {
-    color: #147d64;
+    color: #4f46e5;
     font-weight: 600;
 }
 
@@ -336,6 +651,19 @@
     margin-top: 12px;
 }
 
+@media (max-width: 520px) {
+    .leave-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .leave-page-buttons {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
 @media (max-width: 640px) {
     .leave-balance-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -348,6 +676,11 @@
     .leave-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .leave-heading-actions {
+        width: 100%;
+        justify-content: space-between;
     }
 
     .leave-date-grid {

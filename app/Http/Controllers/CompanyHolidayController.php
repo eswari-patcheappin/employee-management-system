@@ -10,12 +10,19 @@ use Illuminate\View\View;
 
 class CompanyHolidayController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $validated = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:500'],
+        ]);
+
+        $query = CompanyHoliday::query()->orderBy('date');
+        $totalHolidays = $query->count();
+        $perPage = min((int) ($validated['per_page'] ?? 10), max($totalHolidays, 1));
+
         return view('company-holidays.index', [
-            'holidays' => CompanyHoliday::query()
-                ->orderBy('date')
-                ->paginate(20),
+            'holidays' => $query->paginate($perPage)->withQueryString(),
+            'perPage' => $perPage,
         ]);
     }
 
