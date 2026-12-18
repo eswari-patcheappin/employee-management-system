@@ -8,7 +8,6 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class EmployeeDataSeeder extends Seeder
 {
@@ -28,6 +27,18 @@ class EmployeeDataSeeder extends Seeder
             ];
 
             $departmentIds = [];
+
+            // Create default Admin login account
+            User::firstOrCreate(
+                ['email' => 'admin@example.com'],
+                [
+                    'name' => 'Super Admin',
+                    'password' => Hash::make(
+                        config('app.admin_default_password')
+                    ),
+                    'role' => 'admin',
+                ]
+            );
 
             foreach ($departments as $name => $description) {
                 $department = Department::firstOrCreate(
@@ -119,7 +130,9 @@ class EmployeeDataSeeder extends Seeder
                     ['email' => $email],
                     [
                         'name' => $name,
-                        'password' => Hash::make(Str::password(48)),
+                        'password' => Hash::make(
+                            config('app.employee_default_password')
+                        ),
                         'role' => 'employee',
                     ]
                 );
@@ -172,6 +185,5 @@ class EmployeeDataSeeder extends Seeder
             'Total Employee Login Accounts: '.
             User::where('role', 'employee')->count()
         );
-
     }
 }

@@ -126,7 +126,7 @@ class EmployeeController extends Controller
                 $user = User::create([
                     'name' => $validated['name'],
                     'email' => $validated['email'],
-                    'password' => Hash::make(Str::password(48)),
+                    'password' => Hash::make(config('app.employee_default_password')),
                     'role' => 'employee',
                 ]);
 
