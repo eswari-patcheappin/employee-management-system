@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 use Throwable;
 
 class EmployeeProfileController extends Controller
@@ -27,6 +28,13 @@ class EmployeeProfileController extends Controller
         }
 
         return $employee;
+    }
+
+    public function index(): View
+    {
+        $employee = $this->getEmployee();
+
+        return view('profile.index', compact('employee'));
     }
 
     // Display Edit My Profile page
@@ -51,6 +59,15 @@ class EmployeeProfileController extends Controller
             $before = $employee->only(['name', 'phone']);
             $employee->update($validated);
 
+            $user = $employee->user;
+
+            if ($user) {
+                $user->update([
+                    'name' => $employee->name,
+                    'email' => $employee->email,
+                ]);
+            }
+
             $this->auditLogger->updated(
                 $request->user(),
                 'employee.profile.updated',
@@ -63,7 +80,7 @@ class EmployeeProfileController extends Controller
         });
 
         return redirect()
-            ->route('dashboard')
+            ->route('my-profile.index')
             ->with('success', 'Profile updated successfully.');
     }
 
@@ -106,7 +123,7 @@ class EmployeeProfileController extends Controller
         }
 
         return redirect()
-            ->route('dashboard')
+            ->route('my-profile.index')
             ->with('success', 'Profile photo updated successfully.');
     }
 
@@ -126,7 +143,7 @@ class EmployeeProfileController extends Controller
         }
 
         return redirect()
-            ->route('dashboard')
+            ->route('my-profile.index')
             ->with('success', 'Profile photo removed successfully.');
     }
 
@@ -156,7 +173,7 @@ class EmployeeProfileController extends Controller
         $user->save();
 
         return redirect()
-            ->route('dashboard')
+            ->route('my-profile.index')
             ->with('success', 'Password changed successfully.');
     }
 }

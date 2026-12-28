@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use RuntimeException;
 use Throwable;
@@ -281,9 +280,10 @@ class EmployeeController extends Controller
                     $user = User::find($employee->user_id);
 
                     if ($user) {
-                        $user->name = $validated['name'];
-                        $user->email = $validated['email'];
-                        $user->save();
+                        $user->update([
+                            'name' => $validated['name'],
+                            'email' => $validated['email'],
+                        ]);
                     }
                 }
 

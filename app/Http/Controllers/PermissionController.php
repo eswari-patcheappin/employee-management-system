@@ -12,14 +12,20 @@ class PermissionController extends Controller
 {
     public function index(): View
     {
-        $users = User::query()->with('permissions')->orderBy('name')->get();
+        $users = User::query()
+            ->with(['permissions' => fn ($query) => $query->where('key', '!=', 'dashboard')])
+            ->orderBy('name')
+            ->get();
 
         return view('permissions.index', compact('users'));
     }
 
     public function edit(User $user): View
     {
-        $modules = Permission::query()->orderBy('id')->get();
+        $modules = Permission::query()
+            ->where('key', '!=', 'dashboard')
+            ->orderBy('id')
+            ->get();
         $assignedPermissions = $user->permissions()->get()->keyBy('id');
         $moduleStates = $modules->mapWithKeys(function (Permission $module) use ($assignedPermissions): array {
             $permission = $assignedPermissions->get($module->id);
@@ -49,8 +55,16 @@ class PermissionController extends Controller
         ]);
 
         $syncData = [];
+        $editablePermissions = Permission::query()
+            ->where('key', '!=', 'dashboard')
+            ->whereIn('id', collect($validated['modules'] ?? [])->pluck('id'))
+            ->pluck('key', 'id');
 
         foreach ($validated['modules'] ?? [] as $module) {
+            if (! $editablePermissions->has($module['id'])) {
+                continue;
+            }
+
             if (! filter_var($module['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
                 continue;
             }

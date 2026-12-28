@@ -63,7 +63,6 @@
 
                 <!-- Dashboard: Both Admin and Employee -->
 
-                @if(auth()->user()->hasPermission('dashboard'))
                 <a href="{{ route('dashboard') }}"
                    class="{{ request()->routeIs('dashboard') ? 'selected' : '' }}">
 
@@ -79,9 +78,19 @@
 
                     </svg>
 
-                    Overview
+                    Dashboard
 
                 </a>
+
+                @if(in_array(auth()->user()->role, ['employee', 'hr'], true))
+                    <a href="{{ route('my-profile.index') }}"
+                       class="{{ request()->routeIs('my-profile.*', 'profile.*', 'employee.profile.*') ? 'selected' : '' }}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21a8 8 0 0 1 16 0"/>
+                        </svg>
+                        My Profile
+                    </a>
                 @endif
 
 

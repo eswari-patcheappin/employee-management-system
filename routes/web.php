@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [
         DashboardController::class,
         'index',
-    ])->middleware('module.permission:dashboard')->name('dashboard');
+    ])->name('dashboard');
 
     Route::middleware(['role:admin', 'module.permission:permissions'])->group(function () {
         Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');
@@ -102,6 +102,11 @@ Route::middleware('auth')->group(function () {
     ])->middleware('module.permission:audit_history')->name('audit-logs.index');
 
     Route::middleware('role:employee,hr')->group(function () {
+        Route::get('/my-profile', [
+            EmployeeProfileController::class,
+            'index',
+        ])->name('my-profile.index');
+
         Route::post('/my-profile/photo', [
             EmployeeProfileController::class,
             'updatePhoto',

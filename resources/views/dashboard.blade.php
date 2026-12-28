@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Overview')
+@section('title', 'Dashboard')
 
 @section('content')
 
@@ -116,7 +116,7 @@
 
 </section>
 
-<!-- Overview Heading -->
+<!-- Dashboard Heading -->
 
 <div class="dashboard-heading">
 

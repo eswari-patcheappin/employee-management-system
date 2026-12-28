@@ -9,7 +9,6 @@ use Illuminate\Database\Seeder;
 class PermissionSeeder extends Seeder
 {
     private const MODULES = [
-        'dashboard' => 'Dashboard',
         'leave_review' => 'Leave Review',
         'my_leave' => 'My Leave',
         'audit_history' => 'Audit History',
@@ -35,7 +34,6 @@ class PermissionSeeder extends Seeder
 
             $moduleActions = $user->role === 'hr'
                 ? [
-                    'dashboard' => ['read'],
                     'leave_review' => ['read', 'edit'],
                     'audit_history' => ['read'],
                     'company_holidays' => ['read', 'edit', 'delete'],
@@ -43,7 +41,6 @@ class PermissionSeeder extends Seeder
                     'employees' => ['read', 'edit', 'delete'],
                 ]
                 : [
-                    'dashboard' => ['read'],
                     'my_leave' => ['read', 'edit', 'delete'],
                     'attendance' => ['read', 'edit'],
                 ];
