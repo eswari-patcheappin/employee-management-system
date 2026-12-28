@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         // Seed departments, employees and employee login accounts.
         $this->call([
             EmployeeDataSeeder::class,
+            PermissionSeeder::class,
             FeatureDemoSeeder::class,
         ]);
     }

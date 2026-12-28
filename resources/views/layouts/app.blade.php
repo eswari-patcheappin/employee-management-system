@@ -15,6 +15,8 @@
 
 <body>
 
+    @php(auth()->user()->loadMissing('permissions'))
+
     <div class="app-layout">
 
         <aside class="sidebar">
@@ -61,6 +63,7 @@
 
                 <!-- Dashboard: Both Admin and Employee -->
 
+                @if(auth()->user()->hasPermission('dashboard'))
                 <a href="{{ route('dashboard') }}"
                    class="{{ request()->routeIs('dashboard') ? 'selected' : '' }}">
 
@@ -79,8 +82,10 @@
                     Overview
 
                 </a>
+                @endif
 
 
+                @if(auth()->user()->hasPermission('leave_review') || auth()->user()->hasPermission('my_leave'))
                 <a href="{{ route('leave-requests.index') }}"
                    class="{{ request()->routeIs('leave-requests.*') ? 'selected' : '' }}">
 
@@ -96,14 +101,16 @@
 
                     {{ auth()->user()->role === 'admin'
                         ? 'Leave Review'
-                        : (auth()->user()->role === 'hr' ? 'Leave & Review' : 'My Leave') }}
+                        : (auth()->user()->hasPermission('leave_review') && auth()->user()->hasPermission('my_leave')
+                            ? 'Leave & Review'
+                            : (auth()->user()->hasPermission('leave_review') ? 'Leave Review' : 'My Leave')) }}
 
                 </a>
+                @endif
 
                 <!-- Admin and HR Menu -->
 
-                @if(in_array(auth()->user()->role, ['admin', 'hr'], true))
-
+                @if(auth()->user()->hasPermission('audit_history'))
                     <a href="{{ route('audit-logs.index') }}"
                        class="{{ request()->routeIs('audit-logs.*') ? 'selected' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -112,7 +119,9 @@
                         </svg>
                         Audit History
                     </a>
+                @endif
 
+                @if(auth()->user()->hasPermission('company_holidays'))
                     <a href="{{ route('company-holidays.index') }}"
                        class="{{ request()->routeIs('company-holidays.*') ? 'selected' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
@@ -121,7 +130,9 @@
                         </svg>
                         Company Holidays
                     </a>
+                @endif
 
+                @if(auth()->user()->hasPermission('attendance'))
                     <a href="{{ route('attendance.index') }}"
                        class="{{ request()->routeIs('attendance.index') ? 'selected' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
@@ -130,9 +141,11 @@
                         </svg>
                         Attendance
                     </a>
+                @endif
 
                     <!-- Employees -->
 
+                @if(auth()->user()->hasPermission('employees'))
                     <a href="{{ route('employees.index') }}"
                        class="{{ request()->routeIs('employees.*') ? 'selected' : '' }}">
 
@@ -152,11 +165,16 @@
                         Employees
 
                     </a>
-
-
                 @endif
 
-                @if(auth()->user()->role === 'admin')
+                @if(auth()->user()->hasPermission('permissions'))
+                    <a href="{{ route('permissions.index') }}" class="{{ request()->routeIs('permissions.*') ? 'selected' : '' }}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+                        Permissions
+                    </a>
+                @endif
+
+                @if(auth()->user()->hasPermission('departments'))
 
                     <!-- Departments -->
 

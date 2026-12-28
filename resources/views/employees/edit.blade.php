@@ -107,31 +107,10 @@
         <section class="edit-profile-card"
                  style="margin-top: 25px; padding: 25px; display: block;">
             <h2>Account Access</h2>
-            <p>Assign this account employee or HR access.</p>
-
-            <form action="{{ route('employees.role.update', $employee) }}"
-                  method="POST">
-                @csrf
-                @method('PATCH')
-
-                <label for="role">Access role</label>
-                <select id="role" name="role" class="management-input" style="max-width: 320px;">
-                    <option value="employee" @selected($employee->user->role === 'employee')>
-                        Employee
-                    </option>
-                    <option value="hr" @selected($employee->user->role === 'hr')>
-                        HR
-                    </option>
-                </select>
-
-                @error('role')
-                    <p class="management-field-error">{{ $message }}</p>
-                @enderror
-
-                <button type="submit" class="management-submit" style="margin-top: 12px;">
-                    Update Access
-                </button>
-            </form>
+            <p>Manage this account’s module access from the permissions matrix.</p>
+            <a href="{{ route('permissions.edit', $employee->user) }}" class="btn btn-secondary" style="margin-top:12px;">
+                Edit Permissions
+            </a>
         </section>
     @endif
 
